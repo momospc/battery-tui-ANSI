@@ -2,22 +2,21 @@
 
 get_battery_info() {
     if command -v upower &>/dev/null; then
-        BAT=$(upower -e | grep battery | head -n1)
-        [ -z "$BAT" ] && return 1
+        BAT=$(upower -e | grep battery | head -n1) || return 1
 
-        STATUS=$(upower -i "$BAT" | awk '/state/ {print $2}')
-        PERCENT=$(upower -i "$BAT" | awk '/percentage/ {print $2}' | tr -d '%')
-        TIME=$(upower -i "$BAT" | awk '/time to/ {print $4" "$5}')
+        STATUS=$(upower -i "$BAT" | awk -F': ' '/state:/ {print $2}')
+        PERCENT=$(upower -i "$BAT" | awk -F': ' '/percentage:/ {print $2}' | tr -d '%')
+        TIME=$(upower -i "$BAT" | awk -F': ' '/time to/ {print $2}')
 
         echo "$STATUS|$PERCENT|${TIME:-Unknown}"
         return
     fi
 
-    BAT_PATH="/sys/class/power_supply/BAT0"
-    [ ! -d "$BAT_PATH" ] && return 1
+    BAT="/sys/class/power_supply/BAT0"
+    [[ ! -d "$BAT" ]] && return 1
 
-    STATUS=$(cat "$BAT_PATH/status")
-    PERCENT=$(cat "$BAT_PATH/capacity")
+    STATUS=$(<"$BAT/status")
+    PERCENT=$(<"$BAT/capacity")
 
     echo "$STATUS|$PERCENT|Unknown"
 }

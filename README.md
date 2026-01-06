@@ -1,20 +1,18 @@
-# Battery TUI for Omarchy
+# Battery TUI (Pure ANSI)
 
-Terminal-based battery monitor using `dialog`.
+A **fast, clean, ncurses-free** battery monitor for Omarchy terminals.
 
-## Dependencies
-- dialog
-- upower (recommended)
-- libnewt
-
-Install dependencies:
-```bash
-sudo pacman -S dialog upower libnewt
-```
+## Why this version?
+- No dialog / whiptail limitations
+- Nerd Font icons work correctly
+- Instant refresh on charging changes
+- Terminal-native colors
+- Zero dependencies (optional: upower)
 
 ## Run
-./install.sh
+```bash
+
 ./battery-tui.sh
 
-## Exit
-Press CTRL+C
+```
+```
